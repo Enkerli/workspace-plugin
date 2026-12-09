@@ -74,10 +74,17 @@ public:
         stateJson = juce::String::fromUTF8 (static_cast<const char*> (data), size);
     }
 
+    /** The page's state. A change tells the host (message thread), so it marks the project changed. */
     void storeUiState (const juce::String& json)
     {
-        const juce::ScopedLock sl (stateLock);
-        stateJson = json;
+        bool changed;
+        {
+            const juce::ScopedLock sl (stateLock);
+            changed = json != stateJson;
+            stateJson = json;
+        }
+        if (changed)
+            updateHostDisplay (ChangeDetails().withNonParameterStateChanged (true));
     }
 
     juce::String loadUiState() const
