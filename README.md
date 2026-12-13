@@ -1,6 +1,6 @@
 # Suite Workspace (plugin)
 
-The [music-suite](https://github.com/Enkerli/music-suite) Suite Workspace
+The [mtilt-suite](https://github.com/Enkerli/mtilt-suite) Suite Workspace
 webapp (`apps/workspace`) as an **aumi MIDI processor** on the
 [enkerli-juce](https://github.com/Enkerli/enkerli-juce) foundation: the
 suite's movable modules on one message bus, inside a DAW. Design note:
@@ -42,7 +42,7 @@ cosmetic, known).
 
 ## Suite handoff
 
-This repo is part of the Enkerli music suite. For the whole-suite picture —
+This repo is part of the MTILT Suite. For the whole-suite picture —
 repo map, conventions (leftmost-LSB bit order, structural spelling),
 build/validation ladders, and open queues — start at the suite handoff:
-<https://github.com/Enkerli/music-suite/blob/main/HANDOFF.md>.
+<https://github.com/Enkerli/mtilt-suite/blob/main/HANDOFF.md>.
