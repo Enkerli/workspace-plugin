@@ -4,7 +4,7 @@ The [mtilt-suite](https://github.com/Enkerli/mtilt-suite) Suite Workspace
 webapp (`apps/workspace`) as an **aumi MIDI processor** on the
 [enkerli-juce](https://github.com/Enkerli/enkerli-juce) foundation: the
 suite's movable modules on one message bus, inside a DAW. Design note:
-`music-suite/docs/WORKSPACE_PLUGIN.md`.
+`mtilt-suite/docs/WORKSPACE_PLUGIN.md`.
 
 What the plugin swaps at the bus's edges (the modules are unchanged):
 
@@ -27,7 +27,7 @@ the keyboard; the scheduler's notes are appended.
 ```sh
 git clone --recurse-submodules https://github.com/Enkerli/workspace-plugin
 cd workspace-plugin
-# music-suite checked out as a sibling and `npm install`ed (the WebUI builds
+# mtilt-suite checked out as a sibling and `npm install`ed (the WebUI builds
 # from apps/workspace at cmake time; override via webui.local.cmake).
 cmake -B build-macos -DCMAKE_BUILD_TYPE=Release && cmake --build build-macos -j 8
 auval -v aumi Wksp Enke                    # AU VALIDATION SUCCEEDED expected
