@@ -46,26 +46,26 @@ if(APPLE)
         enkerli-juce/src/FileImport.mm)
 endif()
 
-# ── WebUI: built from the music-suite monorepo at configure/build time ───────
-# The UI SOURCE lives in music-suite (apps/workspace) — single source shared
+# ── WebUI: built from the mtilt-suite monorepo at configure/build time ───────
+# The UI SOURCE lives in mtilt-suite (apps/workspace) — single source shared
 # with the browser webapp; only the C++ shell lives here (the Serpe pattern).
 # Default to a sibling checkout; override per machine in webui.local.cmake.
 # The monorepo must be `npm install`ed so esbuild + deps resolve from its
 # hoisted node_modules.
-set(WORKSPACE_WEBUI_DIR "${CMAKE_SOURCE_DIR}/../music-suite/apps/workspace"
-    CACHE PATH "Path to the Workspace WebUI source (music-suite/apps/workspace)")
+set(WORKSPACE_WEBUI_DIR "${CMAKE_SOURCE_DIR}/../mtilt-suite/apps/workspace"
+    CACHE PATH "Path to the Workspace WebUI source (mtilt-suite/apps/workspace)")
 include("${CMAKE_CURRENT_SOURCE_DIR}/webui.local.cmake" OPTIONAL)
-# The default above assumes music-suite is a SIBLING checkout. Before failing,
+# The default above assumes mtilt-suite is a SIBLING checkout. Before failing,
 # probe the other supported layouts: this repo nested INSIDE the monorepo
-# (…/music-suite/Workspace), a sibling named mtilt-suite (the repo's name
-# since its rename), and an MTILT_SUITE or MUSIC_SUITE environment variable
+# (…/mtilt-suite/Workspace), a sibling still named music-suite (the folder's
+# name before the rename), and an MTILT_SUITE or MUSIC_SUITE environment variable
 # pointing at the monorepo checkout. webui.local.cmake still wins when present.
 if(NOT EXISTS "${WORKSPACE_WEBUI_DIR}/main.js")
-    foreach(_webui_cand "${CMAKE_SOURCE_DIR}/../apps/workspace" "${CMAKE_SOURCE_DIR}/../mtilt-suite/apps/workspace"
+    foreach(_webui_cand "${CMAKE_SOURCE_DIR}/../apps/workspace" "${CMAKE_SOURCE_DIR}/../music-suite/apps/workspace"
             "$ENV{MTILT_SUITE}/apps/workspace" "$ENV{MUSIC_SUITE}/apps/workspace")
         if(EXISTS "${_webui_cand}/main.js")
             set(WORKSPACE_WEBUI_DIR "${_webui_cand}" CACHE PATH
-                "Path to the Workspace WebUI source (music-suite/apps/workspace)" FORCE)
+                "Path to the Workspace WebUI source (mtilt-suite/apps/workspace)" FORCE)
             message(STATUS "Workspace WebUI: found at ${_webui_cand}")
             break()
         endif()
@@ -77,8 +77,8 @@ set(WEBUI_BUILD "${CMAKE_CURRENT_BINARY_DIR}/webui")
 if(NOT EXISTS "${WEBUI_DIR}/main.js")
     message(FATAL_ERROR
         "Workspace WebUI source not found at ${WEBUI_DIR}. It lives in the "
-        "music-suite monorepo (apps/workspace). Check out music-suite next to "
-        "this repo, or set WORKSPACE_WEBUI_DIR in webui.local.cmake, or export MTILT_SUITE=/path/to/the/checkout. Layouts probed automatically: sibling checkout (../music-suite or ../mtilt-suite) and this repo nested inside the monorepo (../apps/workspace).")
+        "mtilt-suite monorepo (apps/workspace). Check out mtilt-suite next to "
+        "this repo, or set WORKSPACE_WEBUI_DIR in webui.local.cmake, or export MTILT_SUITE=/path/to/the/checkout. Layouts probed automatically: sibling checkout (../mtilt-suite or ../music-suite) and this repo nested inside the monorepo (../apps/workspace).")
 endif()
 
 find_program(NPXCMD npx)
