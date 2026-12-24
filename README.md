@@ -40,6 +40,15 @@ hosts on ≥2 iPads (enkerli-juce/TESTING.md). Fonts are not embedded (the
 suite webfonts 404 under `juce://` and fall back to system faces —
 cosmetic, known).
 
+## License
+
+Suite Workspace's own code is public domain: the Unlicense ([LICENSE](LICENSE)).
+The plugins and apps built from it also contain JUCE 9, which is offered
+under the AGPLv3 or the JUCE licence, and other people's code under its own
+licences (the CLAP and VST3 SDKs, and what JUCE bundles). The suite's
+installers carry their notices in a `LICENCES.txt`; the suite-wide overview,
+public-domain material included, is at <https://mtilt.ca/doc.html?p=licences>.
+
 ## Suite handoff
 
 This repo is part of the MTILT Suite. For the whole-suite picture —
